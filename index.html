@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supply Chain Performance Dashboard</title>
+  <meta name="description" content="Interactive supply chain analytics dashboard covering OTIF, supplier performance, inventory, forecasting, and logistics." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232FE7E4'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='14' font-family='Segoe UI,sans-serif' fill='%23245D6A'%3ESC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Supply Chain Analytics · 2026</p>
+          <h1>Supply Chain Performance Dashboard</h1>
+          <p class="subtitle">Live KPIs computed from purchase orders, sales orders, and monthly inventory across four distribution centres.</p>
+        </div>
+        <div class="hero-meta">
+          <span class="pill">17 DAX-aligned KPIs</span>
+          <span class="pill">Star schema · 6 tables</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Dashboard pages">
+      <button class="tab active" role="tab" aria-selected="true" data-page="executive" id="tab-executive">Executive Overview</button>
+      <button class="tab" role="tab" aria-selected="false" data-page="supplier" id="tab-supplier">Supplier Performance</button>
+      <button class="tab" role="tab" aria-selected="false" data-page="inventory" id="tab-inventory">Inventory &amp; Forecasting</button>
+      <button class="tab" role="tab" aria-selected="false" data-page="sales" id="tab-sales">Sales &amp; Logistics</button>
+    </nav>
+
+    <section class="filters" aria-label="Global filters">
+      <label>
+        Category
+        <select id="filter-category">
+          <option value="">All categories</option>
+        </select>
+      </label>
+      <label>
+        Warehouse
+        <select id="filter-warehouse">
+          <option value="">All warehouses</option>
+        </select>
+      </label>
+      <label>
+        Supplier
+        <select id="filter-supplier">
+          <option value="">All suppliers</option>
+        </select>
+      </label>
+      <label>
+        From month
+        <select id="filter-from"></select>
+      </label>
+      <label>
+        To month
+        <select id="filter-to"></select>
+      </label>
+      <button type="button" class="reset-btn" id="filter-reset">Reset filters</button>
+      <p class="filter-note" id="filter-note">Supplier filters apply to purchase-order metrics. Sales and inventory facts have no supplier key, matching the Power BI model.</p>
+    </section>
+
+    <main>
+      <div id="status" class="status">Loading datasets…</div>
+
+      <section class="page active" id="page-executive" data-page="executive">
+        <div class="page-banner">Executive Overview</div>
+        <div class="kpi-grid kpi-8" id="kpi-executive"></div>
+        <div class="chart-grid two">
+          <article class="card">
+            <h2>Monthly OTIF Trend</h2>
+            <div class="chart-wrap"><canvas id="chart-otif-trend"></canvas></div>
+          </article>
+          <article class="card">
+            <h2>Inventory Value by Warehouse</h2>
+            <div class="chart-wrap"><canvas id="chart-inv-warehouse"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-supplier" data-page="supplier" hidden>
+        <div class="page-banner">Supplier Performance</div>
+        <div class="kpi-grid kpi-4" id="kpi-supplier"></div>
+        <div class="chart-grid two">
+          <article class="card">
+            <h2>OTIF % by Supplier</h2>
+            <div class="chart-wrap"><canvas id="chart-otif-supplier"></canvas></div>
+          </article>
+          <article class="card">
+            <h2>Average Lead Time vs OTIF %</h2>
+            <div class="chart-wrap"><canvas id="chart-lead-otif"></canvas></div>
+          </article>
+        </div>
+        <div class="chart-grid two">
+          <article class="card">
+            <h2>Supplier Performance Table</h2>
+            <div class="table-wrap" id="table-supplier"></div>
+          </article>
+          <article class="card">
+            <h2>Supplier Country Map</h2>
+            <div id="supplier-map" class="map-wrap" aria-label="Supplier country map"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-inventory" data-page="inventory" hidden>
+        <div class="page-banner">Inventory &amp; Forecasting</div>
+        <div class="kpi-grid kpi-6" id="kpi-inventory"></div>
+        <div class="chart-grid two">
+          <article class="card">
+            <h2>Inventory Value by Category</h2>
+            <div class="chart-wrap"><canvas id="chart-inv-category"></canvas></div>
+          </article>
+          <article class="card">
+            <h2>Forecast vs Actual Demand</h2>
+            <div class="chart-wrap"><canvas id="chart-forecast-actual"></canvas></div>
+          </article>
+        </div>
+        <div class="chart-grid two">
+          <article class="card">
+            <h2>Forecast Accuracy % by Category</h2>
+            <div class="chart-wrap"><canvas id="chart-accuracy-category"></canvas></div>
+          </article>
+          <article class="card">
+            <h2>Stockout Matrix (Product × Warehouse)</h2>
+            <div class="table-wrap heatmap-wrap" id="stockout-matrix"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-sales" data-page="sales" hidden>
+        <div class="page-banner">Sales &amp; Logistics</div>
+        <div class="kpi-grid kpi-5" id="kpi-sales"></div>
+        <div class="chart-grid two">
+          <article class="card">
+            <h2>Freight Cost per Unit Trend</h2>
+            <div class="chart-wrap"><canvas id="chart-freight-trend"></canvas></div>
+          </article>
+          <article class="card">
+            <h2>Late Orders by Warehouse</h2>
+            <div class="chart-wrap"><canvas id="chart-late-warehouse"></canvas></div>
+          </article>
+        </div>
+        <div class="chart-grid two">
+          <article class="card">
+            <h2>Ordered vs Received Units by Category</h2>
+            <div class="chart-wrap"><canvas id="chart-ordered-received"></canvas></div>
+          </article>
+          <article class="card">
+            <h2>Warehouse Logistics Summary</h2>
+            <div class="table-wrap" id="table-warehouse"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Metrics follow the DAX definitions in <code>powerbi/Supply_Chain_project.SemanticModel/model.bim</code>.
+      OTIF target is 95%. Data is synthetic and covers calendar year 2026.
+    </footer>
+  </div>
+  <script src="./vendor/chart.umd.min.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+supplier_id,supplier_name,country,reliability
+1,Supplier A,India,0.95
+2,Supplier B,China,0.85
+3,Supplier C,Vietnam,0.8
+4,Supplier D,Germany,0.92
+5,Supplier E,India,0.9
+6,Supplier F,USA,0.88
+7,Supplier G,China,0.75
+8,Supplier H,Mexico,0.82

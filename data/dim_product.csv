@@ -1,0 +1,26 @@
+product_id,product_name,category,unit_cost,unit_price
+1,Product 1,Electronics,42.93,61.67
+2,Product 2,Apparel,152.29,197.08
+3,Product 3,Home,182.44,277.47
+4,Product 4,Grocery,13.46,20.82
+5,Product 5,Toys,48.64,60.87
+6,Product 6,Electronics,278.82,386.68
+7,Product 7,Apparel,25.77,33.78
+8,Product 8,Home,43.28,53.37
+9,Product 9,Grocery,284.76,443.76
+10,Product 10,Toys,188.46,258.56
+11,Product 11,Electronics,113.85,143.35
+12,Product 12,Apparel,155.86,229.01
+13,Product 13,Home,200.54,256.87
+14,Product 14,Grocery,86.22,134.55
+15,Product 15,Toys,45.7,58.81
+16,Product 16,Electronics,237.47,288.11
+17,Product 17,Apparel,202.76,259.6
+18,Product 18,Home,156.15,208.98
+19,Product 19,Grocery,245.94,341.26
+20,Product 20,Toys,166.98,260.9
+21,Product 21,Electronics,294.37,435.36
+22,Product 22,Apparel,65.33,87.26
+23,Product 23,Home,168.35,203.16
+24,Product 24,Grocery,147.67,186.64
+25,Product 25,Toys,109.22,174.6
