@@ -74,7 +74,7 @@
 
 The `.pbix` file is fully built and included in this repo — download it directly:
 
-[**Download Supply_Chain_project.pbix →**](reports/Supply_Chain_project.pbix)
+[**Download Supply_Chain_project.pbix →**](https://github.com/itahir07/supply-chain-analytics-dashboard/raw/main/reports/Supply_Chain_project.pbix)
 
 The Power BI Project (`.pbip`) files are also included in `reports/`.
 
