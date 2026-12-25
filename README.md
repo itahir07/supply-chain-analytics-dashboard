@@ -147,4 +147,4 @@ https://itahir07.github.io/supply-chain-analytics-dashboard/
 
 ## Deploy
 
-`.github/workflows/pages.yml` publishes the static site from `main` to GitHub Pages. After the workflow is on `main`, enable Pages with **Source: GitHub Actions** if it is not already enabled.
+`.github/workflows/pages.yml` publishes the static site from `main` to GitHub Pages. The workflow enables Pages automatically on the first successful deploy. If a deploy still fails with “Get Pages site failed”, open **Settings → Pages** and set **Source** to **GitHub Actions**, then re-run the workflow.
